@@ -3,13 +3,25 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: AgriSetu AI API specification
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: auth
+  - name: users
+  - name: products
+  - name: warehouses
+  - name: batches
+  - name: shipments
+  - name: alerts
+  - name: reports
+  - name: orders
+  - name: notifications
+  - name: dashboard
+  - name: audit
 paths:
   /healthz:
     get:
@@ -24,7 +36,889 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /auth/register:
+    post:
+      operationId: registerUser
+      tags: [auth]
+      summary: Register a new user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RegisterInput"
+      responses:
+        "201":
+          description: Registered
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResponse"
+        "400":
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /auth/login:
+    post:
+      operationId: loginUser
+      tags: [auth]
+      summary: Log in
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginInput"
+      responses:
+        "200":
+          description: Logged in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResponse"
+        "401":
+          description: Invalid credentials
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /auth/me:
+    get:
+      operationId: getCurrentUser
+      tags: [auth]
+      summary: Get the current authenticated user
+      responses:
+        "200":
+          description: Current user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+        "401":
+          description: Not authenticated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /users:
+    get:
+      operationId: listUsers
+      tags: [users]
+      summary: List all users
+      responses:
+        "200":
+          description: List of users
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/User"
+
+  /products:
+    get:
+      operationId: listProducts
+      tags: [products]
+      summary: List all products
+      responses:
+        "200":
+          description: List of products
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Product"
+    post:
+      operationId: createProduct
+      tags: [products]
+      summary: Create a product
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProductInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Product"
+
+  /products/{id}:
+    get:
+      operationId: getProduct
+      tags: [products]
+      summary: Get a product
+      parameters:
+        - $ref: "#/components/parameters/IdParam"
+      responses:
+        "200":
+          description: Product
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Product"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    patch:
+      operationId: updateProduct
+      tags: [products]
+      summary: Update a product
+      parameters:
+        - $ref: "#/components/parameters/IdParam"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProductUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Product"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    delete:
+      operationId: deleteProduct
+      tags: [products]
+      summary: Delete a product
+      parameters:
+        - $ref: "#/components/parameters/IdParam"
+      responses:
+        "204":
+          description: Deleted
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /warehouses:
+    get:
+      operationId: listWarehouses
+      tags: [warehouses]
+      summary: List all warehouses
+      responses:
+        "200":
+          description: List of warehouses
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Warehouse"
+    post:
+      operationId: createWarehouse
+      tags: [warehouses]
+      summary: Create a warehouse
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/WarehouseInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Warehouse"
+
+  /warehouses/{id}:
+    get:
+      operationId: getWarehouse
+      tags: [warehouses]
+      summary: Get a warehouse
+      parameters:
+        - $ref: "#/components/parameters/IdParam"
+      responses:
+        "200":
+          description: Warehouse
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Warehouse"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    patch:
+      operationId: updateWarehouse
+      tags: [warehouses]
+      summary: Update a warehouse
+      parameters:
+        - $ref: "#/components/parameters/IdParam"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/WarehouseUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Warehouse"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    delete:
+      operationId: deleteWarehouse
+      tags: [warehouses]
+      summary: Delete a warehouse
+      parameters:
+        - $ref: "#/components/parameters/IdParam"
+      responses:
+        "204":
+          description: Deleted
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /batches:
+    get:
+      operationId: listBatches
+      tags: [batches]
+      summary: List batches with search, filter, sort and pagination
+      parameters:
+        - name: search
+          in: query
+          schema: { type: string }
+        - name: category
+          in: query
+          schema: { type: string }
+        - name: riskLevel
+          in: query
+          schema: { type: string, enum: [low, medium, high] }
+        - name: warehouseId
+          in: query
+          schema: { type: integer }
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [in_storage, in_transit, delivered, disposed]
+        - name: sortBy
+          in: query
+          schema:
+            type: string
+            enum:
+              [
+                riskScore,
+                expiryDate,
+                createdAt,
+                remainingShelfLifeDays,
+                quantity,
+              ]
+        - name: sortDir
+          in: query
+          schema: { type: string, enum: [asc, desc] }
+        - name: page
+          in: query
+          schema: { type: integer, minimum: 1, default: 1 }
+        - name: pageSize
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 200, default: 20 }
+      responses:
+        "200":
+          description: Batch list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BatchListResponse"
+    post:
+      operationId: createBatch
+      tags: [batches]
+      summary: Create a batch (runs AI risk prediction automatically)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BatchInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Batch"
+
+  /batches/import:
+    post:
+      operationId: importBatches
+      tags: [batches]
+      summary: Bulk import batches from CSV
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BatchImportInput"
+      responses:
+        "200":
+          description: Import result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BatchImportResult"
+
+  /batches/export:
+    get:
+      operationId: exportBatches
+      tags: [batches]
+      summary: Export batches as CSV or Excel
+      parameters:
+        - name: format
+          in: query
+          schema: { type: string, enum: [csv, xlsx], default: csv }
+      responses:
+        "200":
+          description: File
+          content:
+            application/octet-stream:
+              schema: { type: string, format: binary }
+
+  /batches/{id}:
+    get:
+      operationId: getBatch
+      tags: [batches]
+      summary: Get a batch
+      parameters:
+        - $ref: "#/components/parameters/IdParam"
+      responses:
+        "200":
+          description: Batch
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Batch"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    patch:
+      operationId: updateBatch
+      tags: [batches]
+      summary: Update a batch (re-runs AI risk prediction)
+      parameters:
+        - $ref: "#/components/parameters/IdParam"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BatchUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Batch"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    delete:
+      operationId: deleteBatch
+      tags: [batches]
+      summary: Delete a batch
+      parameters:
+        - $ref: "#/components/parameters/IdParam"
+      responses:
+        "204":
+          description: Deleted
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /batches/{id}/predict:
+    post:
+      operationId: predictBatch
+      tags: [batches]
+      summary: Re-run the AI risk prediction for a batch
+      parameters:
+        - $ref: "#/components/parameters/IdParam"
+      responses:
+        "200":
+          description: Updated batch with fresh prediction
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Batch"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /batches/{id}/qrcode:
+    get:
+      operationId: getBatchQrCode
+      tags: [batches]
+      summary: Get a QR code for a batch (traceability)
+      parameters:
+        - $ref: "#/components/parameters/IdParam"
+      responses:
+        "200":
+          description: QR code data URL
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/QrCodeResponse"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /shipments:
+    get:
+      operationId: listShipments
+      tags: [shipments]
+      summary: List shipments
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [pending, in_transit, delivered, delayed]
+      responses:
+        "200":
+          description: List of shipments
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Shipment"
+    post:
+      operationId: createShipment
+      tags: [shipments]
+      summary: Create a shipment (computes delivery priority score)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ShipmentInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Shipment"
+
+  /shipments/{id}:
+    get:
+      operationId: getShipment
+      tags: [shipments]
+      summary: Get a shipment
+      parameters:
+        - $ref: "#/components/parameters/IdParam"
+      responses:
+        "200":
+          description: Shipment
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Shipment"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    patch:
+      operationId: updateShipment
+      tags: [shipments]
+      summary: Update a shipment
+      parameters:
+        - $ref: "#/components/parameters/IdParam"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ShipmentUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Shipment"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    delete:
+      operationId: deleteShipment
+      tags: [shipments]
+      summary: Delete a shipment
+      parameters:
+        - $ref: "#/components/parameters/IdParam"
+      responses:
+        "204":
+          description: Deleted
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /alerts:
+    get:
+      operationId: listAlerts
+      tags: [alerts]
+      summary: List alerts
+      parameters:
+        - name: isRead
+          in: query
+          schema: { type: boolean }
+        - name: severity
+          in: query
+          schema:
+            type: string
+            enum: [low, medium, high, critical]
+      responses:
+        "200":
+          description: List of alerts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Alert"
+
+  /alerts/{id}/read:
+    patch:
+      operationId: markAlertRead
+      tags: [alerts]
+      summary: Mark an alert as read
+      parameters:
+        - $ref: "#/components/parameters/IdParam"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Alert"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /alerts/{id}:
+    delete:
+      operationId: deleteAlert
+      tags: [alerts]
+      summary: Delete an alert
+      parameters:
+        - $ref: "#/components/parameters/IdParam"
+      responses:
+        "204":
+          description: Deleted
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /reports:
+    get:
+      operationId: listReports
+      tags: [reports]
+      summary: List generated reports
+      responses:
+        "200":
+          description: List of reports
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Report"
+    post:
+      operationId: generateReport
+      tags: [reports]
+      summary: Generate a new report snapshot
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReportInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Report"
+
+  /reports/{id}:
+    get:
+      operationId: getReport
+      tags: [reports]
+      summary: Get a report
+      parameters:
+        - $ref: "#/components/parameters/IdParam"
+      responses:
+        "200":
+          description: Report
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Report"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /reports/export:
+    get:
+      operationId: exportReport
+      tags: [reports]
+      summary: Export a report as CSV or Excel
+      parameters:
+        - name: reportId
+          in: query
+          required: true
+          schema: { type: integer }
+        - name: format
+          in: query
+          schema: { type: string, enum: [csv, xlsx], default: csv }
+      responses:
+        "200":
+          description: File
+          content:
+            application/octet-stream:
+              schema: { type: string, format: binary }
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /orders:
+    get:
+      operationId: listOrders
+      tags: [orders]
+      summary: List orders
+      responses:
+        "200":
+          description: List of orders
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Order"
+    post:
+      operationId: createOrder
+      tags: [orders]
+      summary: Create an order
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OrderInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+
+  /orders/{id}:
+    get:
+      operationId: getOrder
+      tags: [orders]
+      summary: Get an order
+      parameters:
+        - $ref: "#/components/parameters/IdParam"
+      responses:
+        "200":
+          description: Order
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    patch:
+      operationId: updateOrder
+      tags: [orders]
+      summary: Update an order
+      parameters:
+        - $ref: "#/components/parameters/IdParam"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OrderUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    delete:
+      operationId: deleteOrder
+      tags: [orders]
+      summary: Delete an order
+      parameters:
+        - $ref: "#/components/parameters/IdParam"
+      responses:
+        "204":
+          description: Deleted
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /notifications:
+    get:
+      operationId: listNotifications
+      tags: [notifications]
+      summary: List notifications for the current user
+      responses:
+        "200":
+          description: List of notifications
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Notification"
+
+  /notifications/{id}/read:
+    patch:
+      operationId: markNotificationRead
+      tags: [notifications]
+      summary: Mark a notification as read
+      parameters:
+        - $ref: "#/components/parameters/IdParam"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Notification"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /dashboard/summary:
+    get:
+      operationId: getDashboardSummary
+      tags: [dashboard]
+      summary: Executive dashboard summary
+      responses:
+        "200":
+          description: Dashboard summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardSummary"
+
+  /audit-logs:
+    get:
+      operationId: listAuditLogs
+      tags: [audit]
+      summary: List audit log entries
+      responses:
+        "200":
+          description: List of audit logs
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/AuditLog"
+
 components:
+  parameters:
+    IdParam:
+      name: id
+      in: path
+      required: true
+      schema: { type: integer }
+
   schemas:
     HealthStatus:
       type: object
@@ -34,3 +928,579 @@ components:
       required:
         - status
 
+    ErrorResponse:
+      type: object
+      required: [error]
+      properties:
+        error: { type: string }
+
+    UserRole:
+      type: string
+      enum:
+        [
+          admin,
+          farmer,
+          warehouse_manager,
+          distributor,
+          retailer,
+          cloud_kitchen,
+        ]
+
+    User:
+      type: object
+      required: [id, name, email, role, createdAt]
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        email: { type: string }
+        role: { $ref: "#/components/schemas/UserRole" }
+        createdAt: { type: string, format: date-time }
+
+    RegisterInput:
+      type: object
+      required: [name, email, password, role]
+      properties:
+        name: { type: string, minLength: 1 }
+        email: { type: string }
+        password: { type: string, minLength: 6 }
+        role: { $ref: "#/components/schemas/UserRole" }
+
+    LoginInput:
+      type: object
+      required: [email, password]
+      properties:
+        email: { type: string }
+        password: { type: string, minLength: 1 }
+
+    AuthResponse:
+      type: object
+      required: [token, user]
+      properties:
+        token: { type: string }
+        user: { $ref: "#/components/schemas/User" }
+
+    ProductCategory:
+      type: string
+      enum: [fruits, vegetables, dairy, meat, seafood, grains, bakery]
+
+    Product:
+      type: object
+      required:
+        [
+          id,
+          name,
+          category,
+          idealTempMin,
+          idealTempMax,
+          idealHumidityMin,
+          idealHumidityMax,
+          shelfLifeDays,
+          createdAt,
+        ]
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        category: { $ref: "#/components/schemas/ProductCategory" }
+        idealTempMin: { type: number }
+        idealTempMax: { type: number }
+        idealHumidityMin: { type: number }
+        idealHumidityMax: { type: number }
+        shelfLifeDays: { type: integer }
+        createdAt: { type: string, format: date-time }
+
+    ProductInput:
+      type: object
+      required:
+        [
+          name,
+          category,
+          idealTempMin,
+          idealTempMax,
+          idealHumidityMin,
+          idealHumidityMax,
+          shelfLifeDays,
+        ]
+      properties:
+        name: { type: string, minLength: 1 }
+        category: { $ref: "#/components/schemas/ProductCategory" }
+        idealTempMin: { type: number }
+        idealTempMax: { type: number }
+        idealHumidityMin: { type: number }
+        idealHumidityMax: { type: number }
+        shelfLifeDays: { type: integer, minimum: 1 }
+
+    ProductUpdate:
+      type: object
+      properties:
+        name: { type: string, minLength: 1 }
+        category: { $ref: "#/components/schemas/ProductCategory" }
+        idealTempMin: { type: number }
+        idealTempMax: { type: number }
+        idealHumidityMin: { type: number }
+        idealHumidityMax: { type: number }
+        shelfLifeDays: { type: integer, minimum: 1 }
+
+    WarehouseType:
+      type: string
+      enum: [cold_storage, dry_storage, hybrid]
+
+    Warehouse:
+      type: object
+      required:
+        [
+          id,
+          name,
+          location,
+          type,
+          capacityUnits,
+          currentTemperature,
+          currentHumidity,
+          healthScore,
+          createdAt,
+        ]
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        location: { type: string }
+        type: { $ref: "#/components/schemas/WarehouseType" }
+        capacityUnits: { type: integer }
+        currentTemperature: { type: number }
+        currentHumidity: { type: number }
+        healthScore: { type: number }
+        createdAt: { type: string, format: date-time }
+
+    WarehouseInput:
+      type: object
+      required:
+        [name, location, type, capacityUnits, currentTemperature, currentHumidity]
+      properties:
+        name: { type: string, minLength: 1 }
+        location: { type: string, minLength: 1 }
+        type: { $ref: "#/components/schemas/WarehouseType" }
+        capacityUnits: { type: integer, minimum: 1 }
+        currentTemperature: { type: number }
+        currentHumidity: { type: number }
+
+    WarehouseUpdate:
+      type: object
+      properties:
+        name: { type: string, minLength: 1 }
+        location: { type: string, minLength: 1 }
+        type: { $ref: "#/components/schemas/WarehouseType" }
+        capacityUnits: { type: integer, minimum: 1 }
+        currentTemperature: { type: number }
+        currentHumidity: { type: number }
+
+    VehicleType:
+      type: string
+      enum: [refrigerated_truck, open_truck, rail, air, van]
+
+    SpoilageLabel:
+      type: string
+      enum: [low, medium, high]
+
+    BatchStatus:
+      type: string
+      enum: [in_storage, in_transit, delivered, disposed]
+
+    Batch:
+      type: object
+      required:
+        [
+          id,
+          batchCode,
+          productId,
+          productName,
+          category,
+          warehouseId,
+          warehouseName,
+          quantity,
+          manufacturingDate,
+          expiryDate,
+          temperature,
+          humidity,
+          transitTimeHours,
+          storageDurationDays,
+          distanceKm,
+          vehicleType,
+          delayHours,
+          riskScore,
+          spoilageLabel,
+          remainingShelfLifeDays,
+          confidenceScore,
+          recommendedAction,
+          status,
+          createdAt,
+          updatedAt,
+        ]
+      properties:
+        id: { type: integer }
+        batchCode: { type: string }
+        productId: { type: integer }
+        productName: { type: string }
+        category: { $ref: "#/components/schemas/ProductCategory" }
+        warehouseId: { type: integer }
+        warehouseName: { type: string }
+        quantity: { type: integer }
+        manufacturingDate: { type: string, format: date }
+        expiryDate: { type: string, format: date }
+        temperature: { type: number }
+        humidity: { type: number }
+        transitTimeHours: { type: number }
+        storageDurationDays: { type: number }
+        distanceKm: { type: number }
+        vehicleType: { $ref: "#/components/schemas/VehicleType" }
+        delayHours: { type: number }
+        riskScore: { type: number }
+        spoilageLabel: { $ref: "#/components/schemas/SpoilageLabel" }
+        remainingShelfLifeDays: { type: number }
+        confidenceScore: { type: number }
+        recommendedAction: { type: string }
+        status: { $ref: "#/components/schemas/BatchStatus" }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+
+    BatchInput:
+      type: object
+      required:
+        [
+          batchCode,
+          productId,
+          warehouseId,
+          quantity,
+          manufacturingDate,
+          expiryDate,
+          temperature,
+          humidity,
+          transitTimeHours,
+          storageDurationDays,
+          distanceKm,
+          vehicleType,
+          delayHours,
+        ]
+      properties:
+        batchCode: { type: string, minLength: 1 }
+        productId: { type: integer }
+        warehouseId: { type: integer }
+        quantity: { type: integer, minimum: 1 }
+        manufacturingDate: { type: string, format: date }
+        expiryDate: { type: string, format: date }
+        temperature: { type: number }
+        humidity: { type: number }
+        transitTimeHours: { type: number, minimum: 0 }
+        storageDurationDays: { type: number, minimum: 0 }
+        distanceKm: { type: number, minimum: 0 }
+        vehicleType: { $ref: "#/components/schemas/VehicleType" }
+        delayHours: { type: number, minimum: 0 }
+        status: { $ref: "#/components/schemas/BatchStatus" }
+
+    BatchUpdate:
+      type: object
+      properties:
+        batchCode: { type: string, minLength: 1 }
+        productId: { type: integer }
+        warehouseId: { type: integer }
+        quantity: { type: integer, minimum: 1 }
+        manufacturingDate: { type: string, format: date }
+        expiryDate: { type: string, format: date }
+        temperature: { type: number }
+        humidity: { type: number }
+        transitTimeHours: { type: number, minimum: 0 }
+        storageDurationDays: { type: number, minimum: 0 }
+        distanceKm: { type: number, minimum: 0 }
+        vehicleType: { $ref: "#/components/schemas/VehicleType" }
+        delayHours: { type: number, minimum: 0 }
+        status: { $ref: "#/components/schemas/BatchStatus" }
+
+    BatchListResponse:
+      type: object
+      required: [items, total]
+      properties:
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/Batch" }
+        total: { type: integer }
+
+    QrCodeResponse:
+      type: object
+      required: [dataUrl]
+      properties:
+        dataUrl: { type: string }
+
+    BatchImportInput:
+      type: object
+      required: [csv]
+      properties:
+        csv: { type: string }
+
+    BatchImportResult:
+      type: object
+      required: [created, failed, errors]
+      properties:
+        created: { type: integer }
+        failed: { type: integer }
+        errors:
+          type: array
+          items: { type: string }
+
+    ShipmentStatus:
+      type: string
+      enum: [pending, in_transit, delivered, delayed]
+
+    Shipment:
+      type: object
+      required:
+        [
+          id,
+          batchId,
+          batchCode,
+          origin,
+          destination,
+          vehicleType,
+          distanceKm,
+          delayHours,
+          priorityScore,
+          status,
+          departedAt,
+          eta,
+          createdAt,
+        ]
+      properties:
+        id: { type: integer }
+        batchId: { type: integer }
+        batchCode: { type: string }
+        origin: { type: string }
+        destination: { type: string }
+        vehicleType: { $ref: "#/components/schemas/VehicleType" }
+        distanceKm: { type: number }
+        delayHours: { type: number }
+        priorityScore: { type: number }
+        status: { $ref: "#/components/schemas/ShipmentStatus" }
+        departedAt: { type: ["string", "null"], format: date-time }
+        eta: { type: ["string", "null"], format: date-time }
+        createdAt: { type: string, format: date-time }
+
+    ShipmentInput:
+      type: object
+      required: [batchId, origin, destination, vehicleType, distanceKm, delayHours]
+      properties:
+        batchId: { type: integer }
+        origin: { type: string, minLength: 1 }
+        destination: { type: string, minLength: 1 }
+        vehicleType: { $ref: "#/components/schemas/VehicleType" }
+        distanceKm: { type: number, minimum: 0 }
+        delayHours: { type: number, minimum: 0 }
+        status: { $ref: "#/components/schemas/ShipmentStatus" }
+        departedAt: { type: ["string", "null"], format: date-time }
+        eta: { type: ["string", "null"], format: date-time }
+
+    ShipmentUpdate:
+      type: object
+      properties:
+        origin: { type: string, minLength: 1 }
+        destination: { type: string, minLength: 1 }
+        vehicleType: { $ref: "#/components/schemas/VehicleType" }
+        distanceKm: { type: number, minimum: 0 }
+        delayHours: { type: number, minimum: 0 }
+        status: { $ref: "#/components/schemas/ShipmentStatus" }
+        departedAt: { type: ["string", "null"], format: date-time }
+        eta: { type: ["string", "null"], format: date-time }
+
+    AlertType:
+      type: string
+      enum:
+        [spoilage_risk, temperature_breach, delay, expiry_soon, low_stock]
+
+    AlertSeverity:
+      type: string
+      enum: [low, medium, high, critical]
+
+    Alert:
+      type: object
+      required:
+        [id, batchId, batchCode, type, severity, message, isRead, createdAt]
+      properties:
+        id: { type: integer }
+        batchId: { type: ["integer", "null"] }
+        batchCode: { type: ["string", "null"] }
+        type: { $ref: "#/components/schemas/AlertType" }
+        severity: { $ref: "#/components/schemas/AlertSeverity" }
+        message: { type: string }
+        isRead: { type: boolean }
+        createdAt: { type: string, format: date-time }
+
+    ReportType:
+      type: string
+      enum:
+        [
+          inventory_summary,
+          risk_analysis,
+          warehouse_performance,
+          shipment_analytics,
+        ]
+
+    ReportSummary:
+      type: object
+      required:
+        [
+          totalBatches,
+          highRiskCount,
+          mediumRiskCount,
+          lowRiskCount,
+          avgRiskScore,
+          totalShipments,
+          warehousesCovered,
+        ]
+      properties:
+        totalBatches: { type: integer }
+        highRiskCount: { type: integer }
+        mediumRiskCount: { type: integer }
+        lowRiskCount: { type: integer }
+        avgRiskScore: { type: number }
+        totalShipments: { type: integer }
+        warehousesCovered: { type: integer }
+
+    Report:
+      type: object
+      required: [id, title, type, generatedAt, summary]
+      properties:
+        id: { type: integer }
+        title: { type: string }
+        type: { $ref: "#/components/schemas/ReportType" }
+        generatedAt: { type: string, format: date-time }
+        summary: { $ref: "#/components/schemas/ReportSummary" }
+
+    ReportInput:
+      type: object
+      required: [type]
+      properties:
+        type: { $ref: "#/components/schemas/ReportType" }
+
+    OrderStatus:
+      type: string
+      enum: [pending, confirmed, shipped, delivered, cancelled]
+
+    Order:
+      type: object
+      required:
+        [id, batchId, batchCode, customerName, quantity, status, createdAt]
+      properties:
+        id: { type: integer }
+        batchId: { type: integer }
+        batchCode: { type: string }
+        customerName: { type: string }
+        quantity: { type: integer }
+        status: { $ref: "#/components/schemas/OrderStatus" }
+        createdAt: { type: string, format: date-time }
+
+    OrderInput:
+      type: object
+      required: [batchId, customerName, quantity]
+      properties:
+        batchId: { type: integer }
+        customerName: { type: string, minLength: 1 }
+        quantity: { type: integer, minimum: 1 }
+        status: { $ref: "#/components/schemas/OrderStatus" }
+
+    OrderUpdate:
+      type: object
+      properties:
+        customerName: { type: string, minLength: 1 }
+        quantity: { type: integer, minimum: 1 }
+        status: { $ref: "#/components/schemas/OrderStatus" }
+
+    Notification:
+      type: object
+      required: [id, message, type, isRead, createdAt]
+      properties:
+        id: { type: integer }
+        message: { type: string }
+        type: { type: string }
+        isRead: { type: boolean }
+        createdAt: { type: string, format: date-time }
+
+    RiskDistributionItem:
+      type: object
+      required: [label, count]
+      properties:
+        label: { $ref: "#/components/schemas/SpoilageLabel" }
+        count: { type: integer }
+
+    SpoilageForecastItem:
+      type: object
+      required: [date, predictedSpoilagePercent]
+      properties:
+        date: { type: string, format: date }
+        predictedSpoilagePercent: { type: number }
+
+    WarehouseHealthItem:
+      type: object
+      required: [warehouseId, name, healthScore]
+      properties:
+        warehouseId: { type: integer }
+        name: { type: string }
+        healthScore: { type: number }
+
+    CategoryBreakdownItem:
+      type: object
+      required: [category, count]
+      properties:
+        category: { $ref: "#/components/schemas/ProductCategory" }
+        count: { type: integer }
+
+    DashboardSummary:
+      type: object
+      required:
+        [
+          totalInventory,
+          highRiskBatches,
+          mediumRiskBatches,
+          lowRiskBatches,
+          todaysShipments,
+          revenueSavedInr,
+          foodWastePreventedKg,
+          predictionAccuracyPercent,
+          avgWarehouseHealth,
+          riskDistribution,
+          spoilageForecast,
+          warehouseHealth,
+          categoryBreakdown,
+          deliveryPriority,
+        ]
+      properties:
+        totalInventory: { type: integer }
+        highRiskBatches: { type: integer }
+        mediumRiskBatches: { type: integer }
+        lowRiskBatches: { type: integer }
+        todaysShipments: { type: integer }
+        revenueSavedInr: { type: number }
+        foodWastePreventedKg: { type: number }
+        predictionAccuracyPercent: { type: number }
+        avgWarehouseHealth: { type: number }
+        riskDistribution:
+          type: array
+          items: { $ref: "#/components/schemas/RiskDistributionItem" }
+        spoilageForecast:
+          type: array
+          items: { $ref: "#/components/schemas/SpoilageForecastItem" }
+        warehouseHealth:
+          type: array
+          items: { $ref: "#/components/schemas/WarehouseHealthItem" }
+        categoryBreakdown:
+          type: array
+          items: { $ref: "#/components/schemas/CategoryBreakdownItem" }
+        deliveryPriority:
+          type: array
+          items: { $ref: "#/components/schemas/Shipment" }
+
+    AuditLog:
+      type: object
+      required: [id, userName, action, entityType, entityId, createdAt]
+      properties:
+        id: { type: integer }
+        userName: { type: ["string", "null"] }
+        action: { type: string }
+        entityType: { type: string }
+        entityId: { type: ["integer", "null"] }
+        details: { type: ["string", "null"] }
+        createdAt: { type: string, format: date-time }

@@ -1,0 +1,570 @@
+You are a Principal AI Solutions Architect, Senior Full Stack Engineer, ML Engineer, UI/UX Designer, Database Architect, DevOps Engineer, and Product Manager.
+
+Your objective is to build a complete hackathon-winning SaaS platform called:
+
+AGRISETU AI
+
+Tagline:
+"AI-Powered Perishable Supply Chain & Risk Optimization Platform"
+
+This project must be production-ready, visually impressive, technically sound, and specifically optimized to score maximum marks according to the following hackathon evaluation criteria.
+
+====================================================
+PRIMARY GOAL
+====================================================
+
+Build a real-world AI platform that helps farmers, warehouses, distributors, retailers, and cloud kitchens reduce food spoilage by predicting shelf-life, identifying high-risk inventory, prioritizing deliveries, and generating intelligent alerts.
+
+The project must demonstrate practical AI implementation, strong system architecture, excellent database design, clean UI, proper APIs, deployment readiness, and documentation.
+
+The application should feel like a real startup product rather than a student project.
+
+====================================================
+HACKATHON EVALUATION CRITERIA (MANDATORY)
+====================================================
+
+The project MUST satisfy all evaluation criteria.
+
+--------------------------------------------
+1. Problem Statement (15%)
+--------------------------------------------
+
+Clearly explain:
+
+• The real-world problem
+• Why existing solutions fail
+• Target users
+• Business impact
+• Social impact
+• Why AI is needed
+• Why this solution is feasible during the hackathon
+
+Generate a professional Problem Statement page.
+
+--------------------------------------------
+2. Data Handling (15%)
+--------------------------------------------
+
+Create a realistic synthetic dataset.
+
+Dataset should include:
+
+Batch ID
+
+Product Type
+
+Category
+
+Temperature
+
+Humidity
+
+Transit Time
+
+Storage Duration
+
+Warehouse
+
+Manufacturing Date
+
+Expiry Date
+
+Distance
+
+Vehicle Type
+
+Delay Hours
+
+Spoilage Label
+
+Risk Score
+
+Document:
+
+Data source
+
+Synthetic data generation
+
+Cleaning
+
+Missing value handling
+
+Duplicate removal
+
+Normalization
+
+Feature engineering
+
+Explain why the dataset is suitable.
+
+Generate dataset automatically if it does not exist.
+
+--------------------------------------------
+3. Database Design (10%)
+--------------------------------------------
+
+Use PostgreSQL.
+
+Design a normalized schema.
+
+Tables:
+
+Users
+
+Products
+
+Warehouses
+
+Inventory
+
+Batches
+
+Shipments
+
+Alerts
+
+Predictions
+
+Reports
+
+Orders
+
+Notifications
+
+Audit Logs
+
+Create:
+
+ER Diagram
+
+Relationships
+
+Indexes
+
+Constraints
+
+Foreign Keys
+
+Proper normalization
+
+Explain database choices.
+
+--------------------------------------------
+4. System Architecture (20%)
+--------------------------------------------
+
+Design a modular architecture.
+
+Include:
+
+React Frontend
+
+FastAPI Backend
+
+PostgreSQL
+
+Machine Learning Engine
+
+Analytics Service
+
+Authentication Service
+
+Prediction Service
+
+Notification Service
+
+Reporting Service
+
+Dashboard Service
+
+Generate a professional architecture diagram.
+
+Explain why this architecture was chosen.
+
+Show scalability.
+
+Show modularity.
+
+--------------------------------------------
+5. Frontend + Backend + APIs (15%)
+--------------------------------------------
+
+Frontend:
+
+Modern SaaS UI
+
+Responsive
+
+Accessible
+
+Dark Mode
+
+Animations
+
+Professional Dashboard
+
+Backend:
+
+REST APIs
+
+Authentication
+
+Validation
+
+Proper error handling
+
+Logging
+
+Business logic
+
+Generate complete API documentation.
+
+Use Swagger.
+
+--------------------------------------------
+6. Live Dashboard (15%)
+--------------------------------------------
+
+Create an executive dashboard showing:
+
+Inventory
+
+High Risk Batches
+
+Low Risk Batches
+
+Today's Shipments
+
+Revenue Saved
+
+Food Waste Prevented
+
+Prediction Accuracy
+
+Warehouse Health
+
+Delivery Priority
+
+Spoilage Forecast
+
+Interactive Charts:
+
+Bar
+
+Pie
+
+Area
+
+Line
+
+Gauge
+
+Heatmap
+
+Dashboard must update after CRUD operations.
+
+--------------------------------------------
+7. Deployment (10%)
+--------------------------------------------
+
+Prepare project for deployment.
+
+Frontend:
+
+Vercel
+
+Backend:
+
+Render
+
+Database:
+
+Supabase PostgreSQL
+
+Generate:
+
+README
+
+Deployment Guide
+
+Environment Variables
+
+Installation Guide
+
+====================================================
+AI FEATURES
+====================================================
+
+Develop ML models for:
+
+Shelf Life Prediction
+
+Spoilage Risk Prediction
+
+Inventory Health Score
+
+Warehouse Performance
+
+Delivery Priority
+
+Batch Expiry Prediction
+
+Generate realistic synthetic data.
+
+Train models using:
+
+Scikit-learn
+
+Save models using Joblib.
+
+Create Prediction API.
+
+Return:
+
+Risk Score
+
+Remaining Shelf Life
+
+Confidence Score
+
+Recommended Action
+
+====================================================
+TECH STACK
+====================================================
+
+Frontend
+
+React
+
+Vite
+
+Tailwind CSS
+
+React Router
+
+Axios
+
+React Hook Form
+
+Framer Motion
+
+Lucide Icons
+
+Recharts
+
+Backend
+
+Python
+
+FastAPI
+
+SQLAlchemy
+
+Pydantic
+
+JWT
+
+Passlib
+
+Python-dotenv
+
+Database
+
+PostgreSQL
+
+Supabase
+
+Machine Learning
+
+Pandas
+
+NumPy
+
+Scikit-learn
+
+Joblib
+
+Deployment
+
+Render
+
+Vercel
+
+Supabase
+
+====================================================
+USER ROLES
+====================================================
+
+Admin
+
+Farmer
+
+Warehouse Manager
+
+Distributor
+
+Retailer
+
+Cloud Kitchen
+
+Each role should have its own dashboard.
+
+====================================================
+FEATURES
+====================================================
+
+Authentication
+
+Inventory Management
+
+Warehouse Management
+
+Shipment Tracking
+
+Batch Tracking
+
+Risk Prediction
+
+Alerts
+
+Reports
+
+Analytics
+
+Notifications
+
+CSV Import
+
+CSV Export
+
+Excel Export
+
+Search
+
+Pagination
+
+Filtering
+
+Sorting
+
+QR Code Generation
+
+====================================================
+UI REQUIREMENTS
+====================================================
+
+The application must look like a modern SaaS platform.
+
+Use:
+
+Rounded cards
+
+Glassmorphism
+
+Professional sidebar
+
+Responsive layout
+
+Smooth animations
+
+Loading skeletons
+
+Modern tables
+
+Interactive charts
+
+Elegant color palette
+
+Professional typography
+
+====================================================
+SECURITY
+====================================================
+
+JWT Authentication
+
+Password Hashing
+
+Input Validation
+
+Role Based Authorization
+
+Environment Variables
+
+SQL Injection Protection
+
+CORS
+
+====================================================
+CODE QUALITY
+====================================================
+
+Use Clean Architecture.
+
+Follow SOLID principles.
+
+No duplicate code.
+
+Reusable components.
+
+Meaningful variable names.
+
+Proper folder structure.
+
+Comments only where needed.
+
+Proper exception handling.
+
+Type hints.
+
+====================================================
+PROJECT STRUCTURE
+====================================================
+
+frontend/
+
+backend/
+
+database/
+
+datasets/
+
+ml/
+
+docs/
+
+README.md
+
+====================================================
+IMPORTANT DEVELOPMENT RULES
+====================================================
+
+Do NOT generate the entire project in one response.
+
+Build the project phase by phase.
+
+Each phase must compile successfully before moving to the next.
+
+At the end of each phase provide:
+
+✔ Files Created
+
+✔ Commands Executed
+
+✔ Folder Structure
+
+✔ Testing Instructions
+
+✔ Next Phase
+
+Never generate placeholder code.
+
+Never skip files.
+
+Never leave TODO comments.
+
+Generate complete working code only.
+
+The final application should look like a startup MVP capable of winning an AI hackathon.

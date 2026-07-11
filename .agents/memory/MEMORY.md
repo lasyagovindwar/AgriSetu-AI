@@ -1,0 +1,2 @@
+- [Adapting Python/ML specs to this Node stack](agrisetu-stack-adaptation.md) — map spec intent onto existing monorepo stack; substitute rule-based logic for missing ML, document the swap.
+- [Orval + Zod v3 codegen gotchas](orval-zod-gotchas.md) — avoid `format: email` (zod v4-only) and path+query param collisions (TS2308) in OpenAPI specs.

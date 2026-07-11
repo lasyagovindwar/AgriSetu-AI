@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "AgriSetu AI"
+version = "1.0.0"
+id = "artifacts/agrisetu-ai"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18592
+
+[services.development]
+run = "pnpm --filter @workspace/agrisetu-ai run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/agrisetu-ai", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/agrisetu-ai/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18592"
+BASE_PATH = "/"
